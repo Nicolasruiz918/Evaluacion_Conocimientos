@@ -1,0 +1,33 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 003-create-gender-type
+      author: aprendiz
+      logicalFilePath: 01_ddl/02_types/gender_type.sql
+      labels: "ddl,base,types"
+      comment: Creates gender ENUM type for person table.
+      changes:
+        - sqlFile:
+            path: gender_type.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/01_ddl/02_types/003-gender-type.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
+  - changeSet:
+      id: 004-create-transaction-type
+      author: aprendiz
+      logicalFilePath: 01_ddl/02_types/transaction_type.sql
+      labels: "ddl,base,types"
+      comment: Creates transaction type ENUM for payment transactions.
+      changes:
+        - sqlFile:
+            path: transaction_type.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/01_ddl/02_types/004-transaction-type.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false

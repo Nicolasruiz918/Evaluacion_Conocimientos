@@ -1,0 +1,17 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 005-create-geografia-tables
+      author: aprendiz
+      logicalFilePath: 01_ddl/03_tables/001_create_geografia_tables.sql
+      labels: "ddl,base,geografia"
+      comment: Creates the baseline tables for the geografia domain.
+      changes:
+        - sqlFile:
+            path: 001_create_geografia_tables.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/01_ddl/03_tables/005-geografia-tables.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
